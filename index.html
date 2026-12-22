@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marauder Magician 360</title>
+<meta name="claude:search" content="Marauder Magician 360 is a screenshot editor for GTA World roleplay. Paste a chatlog, drop in screenshots, and it colours the lines, lays them over the picture and exports finished frames. Black and silver biker-patch look with a locker of embroidered club patches. Also known as a chatlog magician, chatlog parser or RP screenshot maker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 27 16 16 31 5 16Z' fill='%23111' stroke='%23d4d4cf' stroke-width='2'/%3E%3Cpath d='M11 20v-8l5 5 5-5v8' fill='none' stroke='%23c22a35' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@500;600&family=UnifrakturMaguntia&family=Yellowtail&family=Roboto:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--cloth:#0c0c0c;--panel:#151515;--raise:#212121;--line:#353533;--thread:#deded9;--dim:#a3a39e;--red:#b3202c;--redlit:#ff7a80;--sheet:#d6d6d3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--thread);font:500 15px/1.4 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--raise);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:5px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:#777}
+button:disabled{opacity:.35;cursor:default}
+button[aria-pressed=true]{background:var(--thread);color:#111;border-color:var(--thread)}
+.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.red:hover{background:#ca2935}
+:focus-visible{outline:2px solid var(--redlit);outline-offset:2px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;background:#090909;border:1px solid var(--line);border-radius:4px;min-height:36px;padding:5px 9px}
+input[type=range]{width:100%;accent-color:var(--red);height:24px;margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--red);margin:0;flex:none}
+input[type=color]{width:44px;height:36px;padding:2px;background:#090909;border:1px solid var(--line);border-radius:4px}
+.app{display:grid;height:100%;grid-template:60px minmax(0,1fr)/minmax(300px,360px) minmax(0,1fr) minmax(300px,340px)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:3px double #55554f;background:repeating-linear-gradient(45deg,#101010 0 2px,#161616 2px 4px)}
+h1{margin:0 auto 0 0;font:400 30px/1 UnifrakturMaguntia,serif;white-space:nowrap;display:flex;align-items:center;gap:10px}
+h1 b{font:400 31px/1 Yellowtail,cursive;color:#d8303c}
+h1 svg{width:26px;height:40px}
+aside{background:var(--panel);overflow:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}
+aside.l{border-right:1px solid var(--line)}aside.r{border-left:1px solid var(--line);padding-top:0}
+h2{font-size:16px;font-weight:700;margin:6px 0 0}
+label,.lab{font-size:14px;color:var(--dim);display:block}
+label>input:not([type=checkbox]),label>select{color:var(--thread);margin-top:3px}
+label.ck{display:flex;gap:9px;align-items:center;color:var(--thread);min-height:28px}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row>*{flex:1 1 0}.row>.fix{flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{padding:4px 10px;font-size:14px}
+.tools{align-items:center}.sw{width:30px;height:30px;min-height:30px;padding:0!important;border-radius:50%}
+#log{min-height:230px;flex:1 1 260px;resize:vertical;font:13px/1.55 Consolas,"Courier New",monospace;white-space:pre-wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:32px;padding:3px 10px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=false]{color:#8d8d88;text-decoration:line-through;background:none}
+.chip[aria-pressed=true]{background:var(--raise);color:var(--thread);border-color:#5a5a56}
+.hint{font-size:13.5px;color:var(--dim);margin:0}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#1d1d1c}
+#stage{position:relative;overflow:hidden;min-height:260px;touch-action:none}
+#stage canvas{position:absolute}
+#cv{box-shadow:0 0 0 1px #000,0 14px 40px #000a}
+#stage.drop::after{content:"Drop screenshots here";position:absolute;inset:12px;border:3px dashed var(--thread);background:#000b;display:grid;place-items:center;font-size:26px;font-weight:700}
+.film{display:flex;gap:10px;overflow-x:auto;padding:10px 14px;background:var(--cloth);border-top:1px solid var(--line);align-items:center}
+.film button{flex:none}
+.acts{display:flex;gap:6px;position:sticky;right:-14px;background:var(--cloth);padding:8px 14px 8px 8px;flex:none}
+.shot{padding:3px;position:relative;height:78px;background:#000;border-width:2px}
+.shot canvas{height:68px;display:block}
+.shot span{position:absolute;left:5px;bottom:5px;background:#000c;padding:0 6px;font-size:13px;color:#fff}
+.shot[aria-pressed=true]{border-color:#e03b47;background:#000}
+.tabs{display:flex;position:sticky;top:0;z-index:2;background:var(--panel);margin:0 -16px;padding:10px 12px;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:5px 4px;border-color:transparent;background:none}
+.tabs button[aria-selected=true]{background:var(--thread);color:#111;font-weight:700}
+.pane{display:flex;flex-direction:column;gap:12px}
+.locker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sheet);border:3px solid #fff}
+.locker button{background:var(--sheet);color:#111;border:0;border-radius:0;padding:8px 4px 6px;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.locker button{box-shadow:0 0 0 .5px #8f8f8b}.locker button:hover{background:#fff}
+.locker canvas{width:80px;height:80px;object-fit:contain}
+.locker span{margin:auto 0}
+.lay{display:flex;gap:4px;align-items:center}
+.lay button{padding:4px 9px}.lay .n{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl{display:grid;grid-template-columns:104px 1fr 46px;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+.sl output{text-align:right;color:var(--thread);font-variant-numeric:tabular-nums}
+.sl input{margin:0!important}
+dialog{background:var(--panel);color:var(--thread);border:3px double #777;border-radius:4px;width:min(520px,94vw);padding:20px}
+dialog::backdrop{background:#000b}
+dialog .pane{gap:14px}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--thread);color:#111;font-weight:600;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:4px 0}
+@media(max-width:1080px){
+ html,body{height:auto}
+ .app{height:auto;grid-template:auto auto auto/minmax(0,1fr) minmax(0,1fr)}
+ header{flex-wrap:wrap;padding:10px 14px}
+ main{grid-column:1/-1;grid-template-rows:min(56vh,70vw) auto}
+ aside.l{grid-row:3}aside.r{grid-row:3}
+ aside{overflow:visible}
+}
+@media(max-width:680px){
+ .app{grid-template-columns:minmax(0,1fr)}main{grid-row:2}aside.l{grid-row:3}.sw{width:40px;height:40px}aside.r{grid-row:4;border:0;border-top:1px solid var(--line)}
+ .acts{position:static}
+ h1{font-size:25px;width:100%}h1 b{font-size:26px}
+ button{min-height:44px}input[type=text],input[type=number],select,textarea{font-size:16px!important;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <h1><svg viewBox="0 0 26 40" aria-hidden="true"><path d="M13 1.5 24.5 20 13 38.5 1.5 20Z" fill="#0a0a0a" stroke="#deded9" stroke-width="2" stroke-dasharray="1.6 .7"/><path d="M8 25V15l5 6 5-6v10" fill="none" stroke="#d8303c" stroke-width="2.4"/></svg><span>Marauder Magician</span><b>360</b></h1>
+ <button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button>
+ <button id="help">Help</button><button id="copy">Copy image</button><button id="export" class="red">Export</button>
+ <claude-share></claude-share>
+</header>
+<aside class="l" aria-label="Chatlog">
+ <label>Your character's name<input type="text" id="me" placeholder="Your lines stay white, others dim" autocomplete="off"></label>
+ <div class="row"><h2>Chatlog for this shot</h2><button class="fix" id="tidy" title="Remove repeated and blank lines">Tidy</button></div>
+ <div class="tools" id="fmt" role="group" aria-label="Format selected text"></div>
+ <textarea id="log" spellcheck="false" aria-label="Chatlog text" placeholder="Paste your chatlog here"></textarea>
+ <div class="lab">Line types found. Click one to hide it everywhere.</div>
+ <div class="tools" id="types"></div>
+ <label class="ck"><input type="checkbox" id="ts">Show timestamps</label>
+ <hr>
+ <h2>Split a long scene</h2>
+ <div class="row"><label>Lines per shot<input type="number" id="per" min="1" max="60" value="8"></label><button id="split">Split into shots</button></div>
+ <p class="hint">Uses the log above. Shots that already have a screenshot keep it.</p>
+</aside>
+<main>
+ <div id="stage"><canvas id="cv"></canvas><canvas id="ov" tabindex="0" aria-label="Shot editor. Arrow keys move the selected item, Delete removes it."></canvas></div>
+ <div class="film" id="film"></div>
+</main>
+<aside class="r" aria-label="Editing tools"><div class="tabs" role="tablist" id="tabs"></div><div class="pane" id="pane"></div></aside>
+</div>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<input type="file" id="fPhoto" accept="image/*" multiple hidden><input type="file" id="fImg" accept="image/*" hidden>
+<script src="patches.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
